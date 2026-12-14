@@ -20,7 +20,7 @@ HTML = """
     <span class="badge">CI/CD GitHub Actions - Python Flask</span>
     <h1>Ung dung Python Flask - De 02</h1>
     <p>Trang web da duoc deploy tu dong tu nhanh <b>main</b> cua GitHub!</p>
-    <p>Phien ban hien tai: <b>v1.0</b></p>
+    <p>Phien ban hien tai: <b>v1.1 (CI/CD Auto Deploy)</b></p>
   </div>
 </body>
 </html>
