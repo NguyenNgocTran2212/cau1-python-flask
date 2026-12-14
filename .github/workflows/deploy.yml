@@ -1,0 +1,32 @@
+name: CI/CD Deploy Python Flask
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies and syntax check
+        run: |
+          pip install -r requirements.txt
+          python -m py_compile app.py
+
+      - name: Trigger Deploy to Render Hosting
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Chua cau hinh secret RENDER_DEPLOY_HOOK! Hay them trong Settings -> Secrets -> Actions."
+            exit 1
+          fi
+          curl -fsSL -X POST "$RENDER_DEPLOY_HOOK"
